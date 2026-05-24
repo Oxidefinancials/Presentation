@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #014D38;
+  --color-primary-light: #1B7A4B;
+  --color-accent: #F5B400;
+  --color-brand-white: #FFFFFF;
+  --color-brand-bg: #F3FAF5;
+  --color-brand-dark: #10241C;
+
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.5s ease-out;
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-bg text-brand-dark;
+  }
+}
+
+.slide-content {
+  @apply max-w-6xl mx-auto px-8 py-12 h-full flex flex-col;
+}
+
+.card {
+  @apply bg-white p-6 rounded-2xl shadow-sm border border-brand-bg;
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #014D38 0%, #1B7A4B 100%);
+}
+
+/* Print / Export Styles */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+  
+  body {
+    background: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  nav, .progress-bar, header, .fixed-hint {
+    display: none !important;
+  }
+
+  .min-h-screen {
+    background: transparent !important;
+    height: auto !important;
+  }
+
+  main {
+    position: relative !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .slide-content {
+    page-break-after: always;
+    height: 100vh;
+    width: 100vw;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    border: none !important;
+    padding: 2rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Force display of hidden slides for printing */
+  .slide-hidden-for-print {
+    display: flex !important;
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
